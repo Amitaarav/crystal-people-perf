@@ -222,9 +222,6 @@ export function EmployeeDashboard({
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <span className="hidden font-mono text-[11px] text-[var(--ink-muted)] sm:inline">
-              {storageMode === "supabase" ? "Supabase" : "Local Demo Store"}
-            </span>
             <button
               type="button"
               onClick={onSignOut}

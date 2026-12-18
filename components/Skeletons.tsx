@@ -21,7 +21,6 @@ export function AppShellSkeleton() {
               <ShimmerBar className="h-2.5 w-44" />
             </div>
           </div>
-          <ShimmerBar className="h-7 w-28 rounded-full" />
         </div>
       </header>
 

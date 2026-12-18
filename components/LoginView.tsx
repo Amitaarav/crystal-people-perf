@@ -80,11 +80,6 @@ export function LoginView({
               </span>
             </div>
           </div>
-          <span className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3 py-1 font-mono text-[11px] text-[var(--ink-secondary)]">
-            {storageMode === "supabase"
-              ? "Supabase Postgres"
-              : "Local Demo Store"}
-          </span>
         </div>
       </header>
 
