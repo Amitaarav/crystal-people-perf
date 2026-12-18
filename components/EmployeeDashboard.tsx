@@ -6,7 +6,9 @@ import {
   CrystalMark,
   LogoutIcon,
   SparkleIcon,
+  SpinnerIcon,
 } from "@/components/CrystalIcons";
+import { TextBlockSkeleton } from "@/components/Skeletons";
 
 interface EmployeeDashboardProps {
   employee: Employee;
@@ -253,7 +255,11 @@ export function EmployeeDashboard({
             onClick={handleGenerateGrowthSummary}
             className="btn-tactile inline-flex items-center gap-2 rounded-md bg-[var(--accent-azurite)] px-4 py-2 text-xs font-medium text-[#FAF9F6] hover:bg-[var(--accent-azurite-hover)] disabled:opacity-50"
           >
-            <SparkleIcon className="h-3.5 w-3.5" />
+            {isGenerating ? (
+              <SpinnerIcon className="h-3.5 w-3.5" />
+            ) : (
+              <SparkleIcon className="h-3.5 w-3.5" />
+            )}
             {isGenerating ? "Synthesizing..." : "Generate AI Growth Summary"}
           </button>
         </div>
@@ -268,7 +274,19 @@ export function EmployeeDashboard({
           </div>
         )}
 
-        {summary && (
+        {isGenerating && (
+          <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-5">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--accent-azurite)]">
+              <SpinnerIcon className="h-3.5 w-3.5" />
+              Synthesizing Growth Summary...
+            </span>
+            <div className="mt-3">
+              <TextBlockSkeleton lines={4} />
+            </div>
+          </section>
+        )}
+
+        {!isGenerating && summary && (
           <section className="rounded-xl border border-[var(--accent-azurite)]/30 bg-[var(--bg-elevated)] p-5">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--accent-azurite)]">

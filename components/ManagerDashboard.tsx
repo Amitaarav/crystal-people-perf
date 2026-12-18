@@ -9,7 +9,9 @@ import {
   LogoutIcon,
   SearchIcon,
   SparkleIcon,
+  SpinnerIcon,
 } from "@/components/CrystalIcons";
+import { TextBlockSkeleton } from "@/components/Skeletons";
 
 interface ManagerDashboardProps {
   manager: Employee;
@@ -559,7 +561,11 @@ export function ManagerDashboard({
                           onClick={handleDraftWithAI}
                           className="btn-tactile inline-flex items-center gap-1.5 rounded-md border border-[var(--accent-azurite)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--accent-azurite)] hover:bg-[var(--accent-azurite-tint)] disabled:opacity-50"
                         >
-                          <SparkleIcon className="h-3.5 w-3.5" />
+                          {isDrafting ? (
+                            <SpinnerIcon className="h-3.5 w-3.5" />
+                          ) : (
+                            <SparkleIcon className="h-3.5 w-3.5" />
+                          )}
                           {isDrafting ? "Drafting..." : "Draft with AI"}
                         </button>
                       </div>
@@ -603,14 +609,20 @@ export function ManagerDashboard({
                           </span>
                         )}
                       </div>
-                      <textarea
-                        id="final-comment"
-                        rows={4}
-                        value={comment}
-                        onChange={(e) => setComment(e.target.value)}
-                        placeholder="Write or refine specific feedback for this month's check-in..."
-                        className="mt-1.5 w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2 text-sm leading-relaxed text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-azurite)] focus:outline-none"
-                      />
+                      {isDrafting ? (
+                        <div className="mt-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-3">
+                          <TextBlockSkeleton lines={3} />
+                        </div>
+                      ) : (
+                        <textarea
+                          id="final-comment"
+                          rows={4}
+                          value={comment}
+                          onChange={(e) => setComment(e.target.value)}
+                          placeholder="Write or refine specific feedback for this month's check-in..."
+                          className="mt-1.5 w-full rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2 text-sm leading-relaxed text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-azurite)] focus:outline-none"
+                        />
+                      )}
                     </div>
 
                     {formError && (
@@ -626,8 +638,9 @@ export function ManagerDashboard({
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="btn-tactile inline-flex items-center justify-center rounded-md bg-[var(--accent-azurite)] px-5 py-2.5 text-sm font-medium text-[#FAF9F6] hover:bg-[var(--accent-azurite-hover)] disabled:opacity-50"
+                        className="btn-tactile inline-flex items-center justify-center gap-2 rounded-md bg-[var(--accent-azurite)] px-5 py-2.5 text-sm font-medium text-[#FAF9F6] hover:bg-[var(--accent-azurite-hover)] disabled:opacity-50"
                       >
+                        {isSubmitting && <SpinnerIcon className="h-4 w-4" />}
                         {isSubmitting
                           ? "Submitting..."
                           : "Submit Monthly Check-In"}

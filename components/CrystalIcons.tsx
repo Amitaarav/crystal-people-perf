@@ -156,3 +156,29 @@ export function ArrowRightIcon({
     </svg>
   );
 }
+
+export function SpinnerIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      className={`animate-spin-smooth ${className}`}
+      aria-hidden="true"
+    >
+      <circle
+        cx="10"
+        cy="10"
+        r="7"
+        stroke="currentColor"
+        strokeOpacity="0.25"
+        strokeWidth="2"
+      />
+      <path
+        d="M10 3A7 7 0 0 1 17 10"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}

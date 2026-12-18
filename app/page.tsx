@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { getStorageMode, listEmployees, listReviews } from "@/lib/db";
 import { getSessionEmployee } from "@/lib/session";
 import { CrystalPeopleApp } from "@/components/CrystalPeopleApp";
+import { AppShellSkeleton } from "@/components/Skeletons";
 
 async function AppLoader() {
   const [user, employees, storageMode] = await Promise.all([
@@ -28,13 +29,7 @@ async function AppLoader() {
 
 export default function Home() {
   return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[var(--bg-canvas)] text-sm text-[var(--ink-secondary)]">
-          Loading Crystal People (Lite)...
-        </div>
-      }
-    >
+    <Suspense fallback={<AppShellSkeleton />}>
       <AppLoader />
     </Suspense>
   );

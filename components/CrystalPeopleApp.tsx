@@ -5,6 +5,10 @@ import type { Employee, Review, StorageMode } from "@/lib/types";
 import { LoginView } from "@/components/LoginView";
 import { ManagerDashboard } from "@/components/ManagerDashboard";
 import { EmployeeDashboard } from "@/components/EmployeeDashboard";
+import {
+  EmployeeTimelineSkeleton,
+  ManagerWorkspaceSkeleton,
+} from "@/components/Skeletons";
 
 interface CrystalPeopleAppProps {
   initialUser: Employee | null;
@@ -21,9 +25,11 @@ export function CrystalPeopleApp({
 }: CrystalPeopleAppProps) {
   const [user, setUser] = useState<Employee | null>(initialUser);
   const [reviews, setReviews] = useState<Review[]>(initialReviews);
+  const [isLoadingReviews, setIsLoadingReviews] = useState(false);
 
   const handleLoginSuccess = async (loggedInUser: Employee) => {
     setUser(loggedInUser);
+    setIsLoadingReviews(true);
     try {
       const res = await fetch("/api/reviews");
       if (res.ok) {
@@ -32,6 +38,8 @@ export function CrystalPeopleApp({
       }
     } catch {
       // Keep existing reviews on transient network failure
+    } finally {
+      setIsLoadingReviews(false);
     }
   };
 
@@ -48,6 +56,14 @@ export function CrystalPeopleApp({
         storageMode={storageMode}
         onLoginSuccess={handleLoginSuccess}
       />
+    );
+  }
+
+  if (isLoadingReviews) {
+    return user.role === "manager" ? (
+      <ManagerWorkspaceSkeleton />
+    ) : (
+      <EmployeeTimelineSkeleton />
     );
   }
 

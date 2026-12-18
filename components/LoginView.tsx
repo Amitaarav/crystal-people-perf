@@ -6,6 +6,7 @@ import {
   ArrowRightIcon,
   CrystalMark,
   SearchIcon,
+  SpinnerIcon,
 } from "@/components/CrystalIcons";
 
 interface LoginViewProps {
@@ -135,9 +136,18 @@ export function LoginView({
                     {mgr.title}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-azurite)]">
-                  {loadingId === mgr.id ? "Entering..." : "Enter"}
-                  <ArrowRightIcon className="h-3.5 w-3.5" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-azurite)]">
+                  {loadingId === mgr.id ? (
+                    <>
+                      <SpinnerIcon className="h-3.5 w-3.5" />
+                      Entering...
+                    </>
+                  ) : (
+                    <>
+                      Enter
+                      <ArrowRightIcon className="h-3.5 w-3.5" />
+                    </>
+                  )}
                 </span>
               </button>
             ))}
@@ -180,8 +190,12 @@ export function LoginView({
                     {emp.title}
                   </div>
                 </div>
-                <span className="shrink-0 font-mono text-[11px] text-[var(--accent-azurite)]">
-                  {loadingId === emp.id ? "..." : "View"}
+                <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] text-[var(--accent-azurite)]">
+                  {loadingId === emp.id ? (
+                    <SpinnerIcon className="h-3.5 w-3.5" />
+                  ) : (
+                    "View"
+                  )}
                 </span>
               </button>
             ))}
